@@ -1,0 +1,3 @@
+1.在有索引的列上进行condition select的时候，会生成index_scan_operator而不是table_scan_operator，这样的结果是b+树遍历，结果是按condition column 属性从小到大排列，而答案给的是按rid排列。
+解决方案是：暂时取消生成index_scan_operator。
+2.启动数据库时为什么会导致Date属性上的index打开失败？
